@@ -17,9 +17,9 @@ USER node
 # install the node project
 
 COPY src ${TARGET_DIR}/src
-COPY package.json ${TARGET_DIR}
+COPY package.json package-lock.json ${TARGET_DIR}/
 WORKDIR ${TARGET_DIR}
-RUN npm i
+RUN npm ci --ignore-scripts
 RUN echo "VERSION: ${BUILD_VER}" > version.txt
 
 # configure
